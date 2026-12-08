@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e9f4e8">
+  <title>สวัสดี! เราชื่อพะแพง</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #243b35;
+      --muted: #64766d;
+      --green: #66836a;
+      --green-dark: #49674d;
+      --mint: #e2ebdc;
+      --cream: #fffdf6;
+      --yellow: #f3cb68;
+      --bunny: #fffaf0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 20px;
+      color: var(--ink);
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 12% 12%, #dcebdd 0, transparent 32%),
+        radial-gradient(ellipse at 92% 88%, #f8edc9 0, transparent 28%),
+        #f6f7ef;
+      font-family: "Leelawadee UI", Tahoma, sans-serif;
+      line-height: 1.7;
+    }
+
+    .bunny-rain {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .falling-bunny {
+      position: absolute;
+      top: 0;
+      left: var(--left);
+      font-size: var(--size);
+      opacity: 0.65;
+      animation: bunny-fall var(--duration) linear var(--delay) infinite;
+    }
+
+    @keyframes bunny-fall {
+      from {
+        transform: translate3d(0, -12vh, 0) rotate(-15deg);
+      }
+
+      to {
+        transform: translate3d(var(--drift), 112vh, 0) rotate(345deg);
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 880px);
+      margin: 0 auto;
+    }
+
+    .intro-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 7vw, 68px);
+      border: 1px solid rgba(71, 125, 91, 0.13);
+      border-radius: 32px;
+      background: rgba(255, 253, 246, 0.94);
+      box-shadow: 0 24px 70px rgba(49, 93, 67, 0.12);
+    }
+
+    .intro-card::after {
+      position: absolute;
+      top: -72px;
+      right: -48px;
+      width: 220px;
+      height: 220px;
+      border: 30px solid rgba(220, 235, 221, 0.52);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--green-dark);
+      background: var(--mint);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: clamp(22px, 5vw, 44px);
+      margin-bottom: 36px;
+    }
+
+    .avatar {
+      display: grid;
+      flex: 0 0 auto;
+      width: clamp(96px, 19vw, 148px);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 8px solid #fff;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f8edcc, #e5eddc);
+      box-shadow: 0 10px 28px rgba(49, 93, 67, 0.13);
+    }
+
+    .bunny {
+      position: relative;
+      width: 76%;
+      height: 82%;
+    }
+
+    .ear {
+      position: absolute;
+      top: 0;
+      width: 27%;
+      height: 57%;
+      border: 3px solid #e6dfce;
+      border-radius: 50% 50% 44% 44%;
+      background: var(--bunny);
+      transform-origin: bottom center;
+    }
+
+    .ear::after {
+      position: absolute;
+      inset: 8px 5px 10px;
+      border-radius: inherit;
+      background: #e8d9b8;
+      content: "";
+    }
+
+    .ear-left {
+      left: 22%;
+      transform: rotate(-13deg);
+    }
+
+    .ear-right {
+      right: 22%;
+      transform: rotate(13deg);
+    }
+
+    .bunny-face {
+      position: absolute;
+      right: 0;
+      bottom: 1%;
+      left: 0;
+      height: 70%;
+      border: 3px solid #e6dfce;
+      border-radius: 48% 48% 45% 45%;
+      background: var(--bunny);
+    }
+
+    .bunny-eye {
+      position: absolute;
+      top: 42%;
+      width: 6px;
+      height: 8px;
+      border-radius: 50%;
+      background: #514a3e;
+    }
+
+    .eye-left {
+      left: 29%;
+    }
+
+    .eye-right {
+      right: 29%;
+    }
+
+    .bunny-nose {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      width: 10px;
+      height: 7px;
+      border-radius: 50% 50% 55% 55%;
+      background: #c69b68;
+      transform: translateX(-50%);
+    }
+
+    .bunny-mouth {
+      position: absolute;
+      top: 64%;
+      left: 50%;
+      width: 12px;
+      height: 7px;
+      border-bottom: 2px solid #786b58;
+      border-radius: 0 0 50% 50%;
+      transform: translateX(-50%);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 4.2rem);
+      letter-spacing: -0.045em;
+      line-height: 1.15;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+    }
+
+    .about {
+      max-width: 650px;
+      margin: 0 0 30px;
+      color: #4c6057;
+      font-size: 1.05rem;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 30px;
+    }
+
+    .profile-card {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid #e8eadf;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .profile-card dt {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .profile-card dd {
+      margin: 0;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+    }
+
+    .interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .interest {
+      padding: 8px 14px;
+      border: 1px solid #e6e9dc;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    .note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: #f7f0d8;
+      color: #5f5435;
+    }
+
+    .note p {
+      margin: 0;
+    }
+
+    .song-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 30px;
+      padding: 16px 18px;
+      border: 1px solid #e8eadf;
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .song-icon {
+      display: grid;
+      flex: 0 0 auto;
+      width: 44px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--mint);
+      font-size: 1.35rem;
+    }
+
+    .song-card p {
+      margin: 0;
+    }
+
+    .song-label {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .falling-bunny {
+        animation: none;
+        top: var(--resting-top);
+      }
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 24px 14px;
+      }
+
+      .intro-card {
+        border-radius: 24px;
+      }
+
+      .hero {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .avatar {
+        border-width: 6px;
+      }
+
+      .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 360px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bunny-rain" aria-hidden="true">
+    <span class="falling-bunny" style="--left: 6%; --size: 25px; --duration: 15s; --delay: -8s; --drift: 35px; --resting-top: 12%;">🐇</span>
+    <span class="falling-bunny" style="--left: 18%; --size: 20px; --duration: 19s; --delay: -3s; --drift: -25px; --resting-top: 27%;">🐰</span>
+    <span class="falling-bunny" style="--left: 31%; --size: 27px; --duration: 16s; --delay: -12s; --drift: 30px; --resting-top: 8%;">🐇</span>
+    <span class="falling-bunny" style="--left: 45%; --size: 22px; --duration: 21s; --delay: -5s; --drift: -35px; --resting-top: 34%;">🐰</span>
+    <span class="falling-bunny" style="--left: 59%; --size: 26px; --duration: 17s; --delay: -10s; --drift: 24px; --resting-top: 18%;">🐇</span>
+    <span class="falling-bunny" style="--left: 73%; --size: 21px; --duration: 20s; --delay: -2s; --drift: -30px; --resting-top: 42%;">🐰</span>
+    <span class="falling-bunny" style="--left: 86%; --size: 28px; --duration: 18s; --delay: -14s; --drift: 26px; --resting-top: 23%;">🐇</span>
+    <span class="falling-bunny" style="--left: 96%; --size: 19px; --duration: 22s; --delay: -7s; --drift: -22px; --resting-top: 5%;">🐰</span>
+  </div>
+  <main class="page">
+    <article class="intro-card">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> ยินดีที่ได้รู้จักนะ!</p>
+
+      <header class="hero">
+        <div class="avatar" role="img" aria-label="ภาพวาดกระต่ายน้อย">
+          <div class="bunny" aria-hidden="true">
+            <span class="ear ear-left"></span>
+            <span class="ear ear-right"></span>
+            <span class="bunny-face">
+              <span class="bunny-eye eye-left"></span>
+              <span class="bunny-eye eye-right"></span>
+              <span class="bunny-nose"></span>
+              <span class="bunny-mouth"></span>
+            </span>
+          </div>
+        </div>
+        <div>
+          <h1>สวัสดี!<br>เราชื่อ <span>พะแพง</span></h1>
+          <p class="subtitle">ผู้ชอบกระต่ายน้อยนุ่มฟูและวันสบาย ๆ 🐇</p>
+        </div>
+      </header>
+
+      <p class="about">
+        เราเป็นคนร่าเริง และชอบฟังเพลง อ่านนิยาย และเล่นเกมเป็นชีวิตจิตใจ 🐾<br>
+        นอกจากนี้เรายังชอบกระต่ายมาก ๆ และอยากเลี้ยง
+      </p>
+
+      <dl class="profile-grid" aria-label="ข้อมูลแนะนำตัว">
+        <div class="profile-card">
+          <dt>🎂 อายุ</dt>
+          <dd>20 ปี</dd>
+        </div>
+        <div class="profile-card">
+          <dt>🏫 กำลังเรียนชั้น</dt>
+          <dd>ปี 3</dd>
+        </div>
+        <div class="profile-card">
+          <dt>🐰 ชื่อเล่น</dt>
+          <dd>พะแพง</dd>
+        </div>
+        <div class="profile-card">
+          <dt>🐾 สัตว์ที่ชอบ</dt>
+          <dd>กระต่าย</dd>
+        </div>
+      </dl>
+
+      <section aria-labelledby="interest-title">
+        <h2 class="section-title" id="interest-title">สิ่งที่ชอบ</h2>
+        <div class="interests">
+          <span class="interest">📚 อ่านนิยาย</span>
+          <span class="interest">🎧 ฟังเพลง</span>
+          <span class="interest">🌿 เล่นเกม</span>
+        </div>
+      </section>
+
+      <div class="song-card">
+        <span class="song-icon" aria-hidden="true">🎶</span>
+        <p><span class="song-label">เพลงโปรดเปิดฟังบ่อย ๆ</span><br><strong>PYTHON</strong></p>
+      </div>
+
+      <aside class="note">
+        <span aria-hidden="true">💡</span>
+        <p><strong>คติประจำใจ</strong><br>ถึงจะเดินช้า ๆ ก็ถึงปลายทางได้เหมือนกัน 🐾</p>
+      </aside>
+    </article>
+    <p class="footer">ส่งความนุ่มฟูมาให้หนึ่งกอด 🐰</p>
+  </main>
+</body>
+</html>
